@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAS Financial Limited | Reliable Financial Solutions</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --navy: #102b46;
+    --blue: #1769aa;
+    --gold: #e5b44e;
+    --light: #f5f8fc;
+    --dark: #172638;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--dark);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,.08);
+}
+
+nav {
+    min-height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 28px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+    linear-gradient(90deg, rgba(10,32,55,.95), rgba(10,32,55,.65)),
+    url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+    padding: 80px 0;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 32px;
+    color: #e1eaf3;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 14px 28px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.section {
+    padding: 85px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    color: var(--navy);
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #718096;
+}
+
+.contact-strip {
+    background: var(--navy);
+    color: white;
+    padding: 35px 0;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.contact-item h3 {
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.contact-item p {
+    font-size: 14px;
+}
+
+.features {
+    background: var(--light);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 35px 28px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.06);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+.card-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.about-image {
+    min-height: 370px;
+    border-radius: 12px;
+    background:
+    url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000")
+    center/cover;
+}
+
+.about-text h2 {
+    color: var(--navy);
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    margin-bottom: 18px;
+    color: #627080;
+}
+
+.highlight {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.highlight h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.highlight p {
+    margin-bottom: 25px;
+    color: #dce5ee;
+}
+
+.services {
+    background: var(--light);
+}
+
+.service-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.service-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.service-content {
+    padding: 25px;
+}
+
+.service-content p {
+    color: #718096;
+    margin-bottom: 20px;
+}
+
+.service-content a {
+    color: var(--blue);
+    font-weight: bold;
+}
+
+.faq-list {
+    max-width: 850px;
+    margin: auto;
+}
+
+.faq-item {
+    border-bottom: 1px solid #ddd;
+    padding: 20px 5px;
+}
+
+.faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    text-align: left;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--navy);
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.faq-answer {
+    display: none;
+    padding: 15px 0 5px;
+    color: #718096;
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+.contact-section {
+    background: var(--light);
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.contact-info, .contact-form {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+.contact-info h3, .contact-form h3 {
+    color: var(--navy);
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    margin-bottom: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+.contact-form textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+.contact-form button {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+footer {
+    background: #091d31;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer p {
+    color: #bdc9d6;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+@media(max-width: 850px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        gap: 20px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .about, .contact-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    .card-grid, .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 480px;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="container">
+    <a href="#home" class="logo">BAS <span>FINANCIAL</span></a>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#services">Lending Services</a>
+        <a href="#faq">FAQs</a>
+        <a href="#contact">Contact Us</a>
+    </div>
+</nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+<div class="container">
+    <div class="hero-content">
+        <h1>Providing Reliable Personal Loans</h1>
+        <p>
+        We focus on offering fast, transparent, and flexible
+        borrowing solutions tailored to your needs.
+        </p>
+        <a href="#contact" class="btn">Contact Us</a>
+    </div>
+</div>
+</section>
+
+<!-- CONTACT INFORMATION -->
+<section class="contact-strip">
+<div class="container contact-grid">
+
+    <div class="contact-item">
+        <h3>Business Hours</h3>
+        <p>Monday - Friday</p>
+        <p>9:00 AM - 5:00 PM</p>
+    </div>
+
+    <div class="contact-item">
+        <h3>Contact Number</h3>
+        <p>+250 788 533 111</p>
+        <p>+250 788 784 361</p>
+    </div>
+
+    <div class="contact-item">
+        <h3>Email Support</h3>
+        <p>Contact us by email</p>
+        <p>basfinanciallimited@gmail.com</p>
+    </div>
+
+    <div class="contact-item">
+        <h3>Our Commitment</h3>
+        <p>Reliable and transparent service</p>
+    </div>
+
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features">
+<div class="container">
+
+    <div class="section-title">
+        <h2>Why Choose BAS Financial?</h2>
+        <p>Financial solutions designed around your needs.</p>
+    </div>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Fast Approval</h3>
+            <p>
+            Our streamlined application process aims to make
+            accessing financial services straightforward.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💰</div>
+            <h3>Affordable Rates</h3>
+            <p>
+            We aim to offer competitive interest rates to help
+            customers make informed borrowing decisions.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🤝</div>
+            <h3>Personalized Service</h3>
+            <p>
+            Our team is dedicated to providing personalized
+            support to help you understand available solutions.
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+<div class="container about">
+
+    <div class="about-image"></div>
+
+    <div class="about-text">
+        <h2>About BAS Financial Limited</h2>
+
+        <p>
+        BAS Financial Limited focuses on providing financial
+        solutions designed to support individuals and businesses.
+        </p>
+
+        <p>
+        We believe in making financial services accessible,
+        transparent and straightforward. Our focus is on
+        understanding customer needs and providing helpful support.
+        </p>
+
+        <p>
+        Our goal is to build lasting relationships through
+        professional service and clear communication.
+        </p>
+
+        <a href="#services" class="btn">Explore Our Services</a>
+    </div>
+
+</div>
+</section>
+
+<!-- HIGHLIGHT -->
+<section class="highlight">
+    <h2>Empowering Financial Freedom</h2>
+    <p>
+    We are committed to making borrowing accessible,
+    transparent, and straightforward for everyone.
+    </p>
+    <a href="#contact" class="btn">Join Us Today</a>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+<div class="container">
+
+    <div class="section-title">
+        <h2>Our Lending Solutions</h2>
+        <p>Flexible options designed to meet diverse financial needs.</p>
+    </div>
+
+    <div class="card-grid">
+
+        <div class="card service-card">
+            <img class="service-image"
+            src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800"
+            alt="Personal financial planning">
+
+            <div class="service-content">
+                <h3>Personal Loans</h3>
+                <p>
+                Explore personal loan options for personal
+                expenses and projects, subject to eligibility
+                and agreed terms.
+                </p>
+                <a href="#contact">Apply Now →</a>
+            </div>
+        </div>
+
+        <div class="card service-card">
+            <img class="service-image"
+            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800"
+            alt="Business financial planning">
+
+            <div class="service-content">
+                <h3>Business Capital</h3>
+                <p>
+                Explore funding options designed to support
+                business development and growth.
+                </p>
+                <a href="#contact">Learn More →</a>
+            </div>
+        </div>
+
+        <div class="card service-card">
+            <img class="service-image"
+            src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800"
+            alt="Financial documents">
+
+            <div class="service-content">
+                <h3>Short-Term Loans</h3>
+                <p>
+                Explore short-term financing options for
+                immediate financial needs, subject to
+                agreed repayment terms.
+                </p>
+                <a href="#contact">Get Started →</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+<div class="container">
+
+    <div class="section-title">
+        <h2>Frequently Asked Questions</h2>
+        <p>Find answers to common questions about our services.</p>
+    </div>
+
+    <div class="faq-list">
+
+        <div class="faq-item">
+            <button class="faq-question">
+                What services does BAS Financial offer?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                BAS Financial features personal loans,
+                business capital and short-term loan services.
+                Contact the company for current availability
+                and details.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                How can I contact BAS Financial?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                You can contact us using the phone numbers
+                or email address listed on this website.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                What are your business hours?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                Our listed business hours are Monday to
+                Friday, from 9:00 AM to 6:00 PM.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                How do I find out about loan requirements?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                Contact BAS Financial directly to confirm
+                current eligibility requirements, applicable
+                rates, fees and repayment conditions.
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+<div class="container">
+
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>We would be glad to hear from you.</p>
+    </div>
+
+    <div class="contact-layout">
+
+        <div class="contact-info">
+            <h3>Get In Touch</h3>
+
+            <p><strong>Company:</strong> BAS Financial Limited</p>
+
+            <p><strong>Phone:</strong>
+            <a href="tel:+250788533111">+250 788 533 111</a></p>
+
+            <p><strong>Alternative:</strong>
+            <a href="tel:+250788784361">+250 788 784 361</a></p>
+
+            <p><strong>Email:</strong>
+            <a href="mailto:basfinanciallimited@gmail.com">
+            basfinanciallimited@gmail.com</a></p>
+
+            <p><strong>Business Hours:</strong><br>
+            Monday - Friday, 9:00 AM - 5:00 PM</p>
+        </div>
+
+        <div class="contact-form">
+            <h3>Send Us a Message</h3>
+
+            <form
+              id="contactForm"
+              action="https://formspree.io/f/xeakobzn"
+              method="POST"
+            >
+              <input type="hidden" name="_subject" value="New Freelance Website Inquiry">
+
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name"
+                  placeholder="Enter your full name" required />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                  placeholder="Enter your email address" required />
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject"
+                  placeholder="What is your message about?" required />
+              </div>
+
+              <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea id="message" name="message" rows="6"
+                  placeholder="Write your message here..." required></textarea>
+              </div>
+
+              <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>BAS <span style="color:#e5b44e">FINANCIAL</span></h2>
+    <p>Providing Reliable Financial Solutions</p>
+    <p>© <span id="year"></span> BAS Financial Limited.
+    All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+// Close mobile menu after clicking a link
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("show");
+    });
+});
+
+// FAQ accordion
+document.querySelectorAll(".faq-question").forEach(button => {
+    button.addEventListener("click", () => {
+        const item = button.parentElement;
+        item.classList.toggle("active");
+
+        const symbol = button.querySelector("span");
+        symbol.textContent = item.classList.contains("active") ? "−" : "+";
+    });
+});
+
+// Automatic copyright year
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
